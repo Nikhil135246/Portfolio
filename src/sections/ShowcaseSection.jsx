@@ -51,7 +51,7 @@ const AppShowcase = () => {
             rel="noopener noreferrer"
           >
             <div className="image-wrapper">
-              <img src="/images/project1.2.png" alt="Ryde App Interface" />
+              <img src="/images/project1.2.webp" alt="SASH app interface" loading="lazy" />
             </div>
             <div className="text-content">
               <h2>
@@ -78,7 +78,8 @@ const AppShowcase = () => {
                   rel="noopener noreferrer"
                 >
                   <img
-                    src="/images/project2.png"
+                    src="/images/project2.webp"
+                    loading="lazy"
                     alt="Mackbook Pro Landing Page"
                     className="cursor-pointer transition-transform hover:scale-110"
                   />
@@ -99,7 +100,8 @@ const AppShowcase = () => {
                   rel="noopener noreferrer"
                 >
                   <img
-                    src="/images/image.png"
+                    src="/images/image.webp"
+                    loading="lazy"
                     alt="Parallax Website"
                     className="cursor-pointer transition-transform hover:scale-110"
                   />

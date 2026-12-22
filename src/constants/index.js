@@ -11,10 +11,6 @@ const navLinks = [
     name: "Skills",
     link: "#skills",
   },
-  {
-    name: "Testimonials",
-    link: "#testimonials",
-  },
 ];
 
 const words = [
@@ -89,63 +85,58 @@ const abilities = [
   },
 ];
 
-const techStackImgs = [
-  {
-    name: "React Developer",
-    imgPath: "/images/logos/react.png",
-  },
-  {
-    name: "Python Developer",
-    imgPath: "/images/logos/python.svg",
-  },
-  {
-    name: "Backend Developer",
-    imgPath: "/images/logos/node.png",
-  },
-  {
-    name: "Interactive Developer",
-    imgPath: "/images/logos/three.png",
-  },
-  {
-    name: "Project Manager",
-    imgPath: "/images/logos/git.svg",
-  },
-];
-
 const techStackIcons = [
   {
     name: "React Developer",
     modelPath: "/models/react_logo-transformed.glb",
+    imgPath: "/images/logos/react.png",
     scale: 1,
     rotation: [0, 0, 0],
   },
   {
     name: "Python Developer",
     modelPath: "/models/python-transformed.glb",
+    imgPath: "/images/logos/python.svg",
     scale: 0.8,
     rotation: [0, 0, 0],
   },
   {
     name: "Backend Developer",
-    modelPath: "/models/node-transformed.glb",
+    modelPath: "/models/node-simplified.glb",
+    imgPath: "/images/logos/node.png",
     scale: 5,
     rotation: [0, -Math.PI / 2, 0],
   },
   {
     name: "Interactive Developer",
     modelPath: "/models/three.js-transformed.glb",
+    imgPath: "/images/logos/three.png",
     scale: 0.05,
     rotation: [0, 0, 0],
   },
   {
     name: "Project Manager",
     modelPath: "/models/git-svg-transformed.glb",
+    imgPath: "/images/logos/git.svg",
     scale: 0.05,
     rotation: [0, -Math.PI / 4, 0],
   },
 ];
 
 const expCards = [
+{
+  summary:
+    "Working with the Government of Chhattisgarh under the Chief Minister IT Internship Program (CMIIP), coordinated by CHiPS, bringing AI, automation and data solutions to government departments.",
+  imgPath: "/images/chips_logo.png",
+  logoPath: "/images/chips_logo.png",
+  title: "AI Intern - CM IT Internship Program",
+  date: "Present",
+  responsibilities: [
+    "Working on AI integration and workflow automation for government departments.",
+    "Supporting data collection, analysis and reporting for government schemes and programs.",
+    "Assisting with software development and IT services for departmental requirements.",
+  ],
+},
 {
   review:
     "Nikhil demonstrated strong problem-solving skills while contributing to Android application development. His focus on responsive UI implementation and feature integration helped enhance overall application usability and performance.",
@@ -242,7 +233,7 @@ const socialImgs = [
     imgPath: "/images/insta.png",
   },
   {
-    name: "fb",
+    name: "x",
     url: "https://x.com/Nikhilkurrey18/",
     imgPath: "/images/x.png",
   },
@@ -268,6 +259,5 @@ export {
   testimonials,
   socialImgs,
   techStackIcons,
-  techStackImgs,
   navLinks,
 };

@@ -10,25 +10,32 @@ import Testimonials from './sections/Testimonials'
 import Contact from './sections/Contact'
 import Footer from './sections/Footer'
 import Loader from './components/Loader'
+import { useMediaQuery } from 'react-responsive'
 import { LoadingContext } from './context/LoadingContext'
 
 const App = () => {
-  const [isLoading, setIsLoading] = useState(true);
+  const isMobile = useMediaQuery({ maxWidth: 767 });
+  // Phones skip the loader: content shows at once and the 3D fades in when ready
+  const [isLoading, setIsLoading] = useState(!isMobile);
+  const [modelReady, setModelReady] = useState(false);
 
   const handleLoadComplete = useCallback(() => {
     setIsLoading(false);
   }, []);
+  const onModelReady = useCallback(() => setModelReady(true), []);
 
   // Memoize context value to prevent unnecessary re-renders
   const loadingContextValue = useMemo(() => ({
-    isLoaded: !isLoading,
-  }), [isLoading]);
+    isLoaded: !isLoading && modelReady,
+    onModelReady,
+  }), [isLoading, modelReady, onModelReady]);
 
   return (
     <LoadingContext.Provider value={loadingContextValue}>
       {/* Loader - shows on top while loading */}
       {isLoading && (
         <Loader 
+          isReady={modelReady}
           onLoadComplete={handleLoadComplete} 
           minimumLoadTime={1000} // Reduced for better LCP
         />

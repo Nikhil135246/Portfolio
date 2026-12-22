@@ -59,9 +59,8 @@ const CameraControls = () => {
   );
 };
 
-const HeroExperience = () => {
-  const isTablet = useMediaQuery({ query: "max-width: 1024px" });
-  const isMobile = useMediaQuery({ query: "max-width: 768px" });
+const HeroExperience = ({ frameloop }) => {
+  const isMobile = useMediaQuery({ maxWidth: 767 });
   const containerRef = useRef(null);
   const { isLoaded } = useLoadingContext();
   
@@ -90,7 +89,13 @@ const HeroExperience = () => {
       className="w-full h-full"
       style={{ opacity: 0 }} // Start invisible
     >
-      <Canvas camera={{ position: [0, 0, 12], fov: 40 }}>
+      {/* flat: without the bloom composer, three would apply its own tone mapping */}
+      <Canvas
+        camera={{ position: [0, 0, 12], fov: 40 }}
+        dpr={[1, 1.5]}
+        frameloop={frameloop}
+        flat={isMobile}
+      >
         <CameraControls />
         <Particles count={100} />
         <group 
@@ -99,7 +104,7 @@ const HeroExperience = () => {
           rotation={[0, -Math.PI / 3.8, 0]}
         >
           <HeroLights />
-          <Room />
+          <Room bloom={!isMobile} />
         </group>
       </Canvas>
     </div>

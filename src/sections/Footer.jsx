@@ -4,7 +4,7 @@ import { socialImgs } from '../constants'
 // Brand colors for social media platforms
 const socialColors = {
   insta: '#E1306C',      // Instagram pink
-  fb: '#a7cbd7',         // X (Twitter) black
+  x: '#a7cbd7',         // X (Twitter) black
   gh: '#fff6f6',         // GitHub dark gray
   linkedin: '#35aeef',   // LinkedIn blue
 };
@@ -22,6 +22,8 @@ const Footer = () => {
             <a 
               key={img.name} 
               href={img.url}
+              target="_blank"
+              rel="noopener noreferrer"
               className="social-icon-wrapper"
               style={{
                 '--glow-color': socialColors[img.name]

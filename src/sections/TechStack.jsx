@@ -1,11 +1,20 @@
-import React from "react";
+import { lazy } from "react";
+import { useMediaQuery } from "react-responsive";
 import TitleHeader from "../components/TitleHeader";
 import { techStackIcons } from "../constants";
-import TechIcon from "../components/Models/TechLogos/TechIcon";
+import Lazy3D from "../components/Lazy3D";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 
+const TechIcon = lazy(() => import("../components/Models/TechLogos/TechIcon"));
+
+const StaticIcon = ({ icon }) => (
+  <img src={icon.imgPath} alt={icon.name} loading="lazy" className="size-32 object-contain" />
+);
+
 const TechStack = () => {
+  const isMobile = useMediaQuery({ maxWidth: 767 });
+
   useGSAP(() => {
     gsap.fromTo(
       ".tech-card",
@@ -41,7 +50,14 @@ const TechStack = () => {
               <div className="tech-card-animated-bg " />
               <div className="tech-card-content">
                 <div className="tech-icon-wrapper ">
-                  <TechIcon model={icon} />
+                  {/* five live 3D canvases are too heavy for phones */}
+                  {isMobile ? (
+                    <StaticIcon icon={icon} />
+                  ) : (
+                    <Lazy3D fallback={<StaticIcon icon={icon} />}>
+                      {(frameloop) => <TechIcon model={icon} frameloop={frameloop} />}
+                    </Lazy3D>
+                  )}
                 </div>
                 <div className="padding-x w-full"></div>
               </div>

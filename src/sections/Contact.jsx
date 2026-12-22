@@ -1,12 +1,16 @@
-import { useRef, useState } from "react";
+import { lazy, useRef, useState } from "react";
+import { useMediaQuery } from "react-responsive";
 import emailjs from "@emailjs/browser";
 import toast, { Toaster } from "react-hot-toast";
 
 import TitleHeader from "../components/TitleHeader";
-import ContactExperience from "../components/Models/contact/ContactExperience";
-import StarCanvas from "../components/Models/contact/Star";
+import Lazy3D from "../components/Lazy3D";
+
+const ContactExperience = lazy(() => import("../components/Models/contact/ContactExperience"));
+const StarCanvas = lazy(() => import("../components/Models/contact/Star"));
 
 const Contact = () => {
+  const isMobile = useMediaQuery({ maxWidth: 767 });
   const formRef = useRef(null);
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({
@@ -47,7 +51,11 @@ const Contact = () => {
   return (
     <section id="contact" className="flex-center section-padding relative">
       <Toaster position="top-center" reverseOrder={false} />
-      <StarCanvas />
+      {!isMobile && (
+        <div className="absolute inset-0 z-[1] pointer-events-none">
+          <Lazy3D>{(frameloop) => <StarCanvas frameloop={frameloop} />}</Lazy3D>
+        </div>
+      )}
 
       <div className="w-full h-full md:px-10 px-5 z-10">
         <TitleHeader
@@ -119,8 +127,10 @@ const Contact = () => {
             </div>
           </div>
           <div className="xl:col-span-7 min-h-96">
-            <div className="w-full h-full relative hover:cursor-grab rounded-3xl overflow-hidden">
-              <ContactExperience />
+            <div className="w-full h-96 xl:h-full relative hover:cursor-grab rounded-3xl overflow-hidden">
+              <Lazy3D>
+                {(frameloop) => <ContactExperience frameloop={frameloop} />}
+              </Lazy3D>
             </div>
           </div>
         </div>

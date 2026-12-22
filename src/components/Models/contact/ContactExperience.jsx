@@ -1,10 +1,11 @@
-import { OrbitControls, useGLTF, Grid, useHelper } from "@react-three/drei";
+import { OrbitControls, useGLTF } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import { useRef } from "react";
+import { useMediaQuery } from "react-responsive";
 
 
 const Earth = () => {
-  const earth = useGLTF("/planet/scene.gltf");
+  const earth = useGLTF("/models/planet-transformed.glb");
   const meshRef = useRef();
   
   // Add bounding box helper
@@ -30,9 +31,11 @@ const Earth = () => {
   );
 };
 
-const ContactExperience = () => {
+const ContactExperience = ({ frameloop }) => {
+  const isMobile = useMediaQuery({ maxWidth: 767 });
+
   return (
-    <Canvas shadows camera={{ position: [0, 3, 7], fov: 45 }}>
+    <Canvas camera={{ position: [0, 3, isMobile ? 9 : 7], fov: 45 }} dpr={[1, 1.5]} frameloop={frameloop}>
       {/* <ambientLight intensity={0.5} color="#fff4e6" />
 
       <directionalLight position={[5, 5, 3]} intensity={2.5} color="#ffd9b3" />

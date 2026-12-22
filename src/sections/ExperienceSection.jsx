@@ -36,30 +36,19 @@ const Experience = () => {
       });
     });
 
-    // Animate the timeline height as the user scrolls
-    // from the top of the timeline to 70% down the screen
-    // The timeline height should scale down from 1 to 0
-    // as the user scrolls up the screen
-    gsap.to(".timeline", {
-      // Set the origin of the animation to the bottom of the timeline
-      transformOrigin: "bottom bottom",
-      // Animate the timeline height over 1 second
-      ease: "power1.inOut",
-      // Trigger the animation when the timeline is at the top of the screen
-      // and end it when the timeline is at 70% down the screen
-      scrollTrigger: {
-        trigger: ".timeline",
-        start: "top center",
-        end: "70% center",
-        // Update the animation as the user scrolls
-        onUpdate: (self) => {
-          // Scale the timeline height as the user scrolls
-          // from 1 to 0 as the user scrolls up the screen
-          gsap.to(".timeline", {
-            scaleY: 1 - self.progress,
-          });
+    // Uncover each card's timeline as the user scrolls past it
+    gsap.utils.toArray(".timeline").forEach((timeline) => {
+      gsap.to(timeline, {
+        transformOrigin: "bottom bottom",
+        scaleY: 0,
+        ease: "none",
+        scrollTrigger: {
+          trigger: timeline.parentElement,
+          start: "top center",
+          end: "70% center",
+          scrub: 0.5,
         },
-      },
+      });
     });
 
     // Loop through each expText element and animate them in
@@ -117,7 +106,7 @@ const Experience = () => {
                       <div className="gradient-line w-1 h-full" />
                     </div>
                     <div className="expText flex xl:gap-20 md:gap-10 gap-5 relative z-20">
-                      <div className="timeline-logo flex-shrink-0 w-16 h-16 md:w-20 md:h-20 flex items-center justify-centerflex-shrink-0 w-16 h-16 md:w-20 md:h-20 flex items-center justify-center">
+                      <div className="timeline-logo flex-shrink-0 w-16 h-16 md:w-20 md:h-20 flex items-center justify-center">
                         <img src={card.logoPath} alt="logo" />
                       </div>
                       <div>

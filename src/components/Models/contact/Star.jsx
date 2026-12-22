@@ -1,9 +1,8 @@
-import { useState, useRef, Suspense, useMemo } from "react";
+import { useRef, useMemo } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import {
   Points,
-  PointMaterial,
-  Preload
+  PointMaterial
 } from "@react-three/drei";
 import { inSphere } from "maath/random";
 /* ye like pehle import * as random from "maath/random/dist/maath-random.esm";
@@ -20,7 +19,7 @@ const Stars = (props) => {
 );
 
 
-  useFrame((state, delta) => {
+  useFrame((_, delta) => {
     ref.current.rotation.x -= delta / 10;
     ref.current.rotation.y -= delta / 15;
   });
@@ -53,16 +52,11 @@ const Stars = (props) => {
   );
 };
 
-const StarCanvas = () => {
+const StarCanvas = ({ frameloop }) => {
   return (
-    <div className="w-full h-full absolute inset-0 z-[1] pointer-events-none">
-      <Canvas  camera={{ position: [0, 0, 1 ] }}>
-        <Suspense fallback={null}>
-          <Stars />
-        </Suspense>
-        <Preload all />
-      </Canvas>
-    </div>
+    <Canvas camera={{ position: [0, 0, 1] }} dpr={1} frameloop={frameloop}>
+      <Stars />
+    </Canvas>
   );
 };
 

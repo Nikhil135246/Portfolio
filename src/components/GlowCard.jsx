@@ -41,15 +41,16 @@ const GlowCard = ({ card, index, children }) => {
     >
      
       <div className="glow"></div>
-      <div className="flex items-center gap-1 mb-5">
+      {/* stars only go with a real review */}
+      {card.review && <div className="flex items-center gap-1 mb-5">
 
         {/* https://chatgpt.com/share/696a6649-35a4-8000-b65f-2b5e6619954e */}
         {Array.from({ length: 5 }, (_, i) => (
           <img key={i} src="/images/star.png" alt="star" className="size-5" />
         ))}
-      </div>
+      </div>}
       <div className="mb-5">
-        <p className="text-white-50 text-lg">{card.review}</p>
+        <p className="text-white-50 text-lg">{card.review ?? card.summary}</p>
       </div>
       {children}
     </div>

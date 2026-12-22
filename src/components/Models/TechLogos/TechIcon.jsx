@@ -1,8 +1,8 @@
 import { Environment, Float, OrbitControls, useGLTF } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
-import React, { Children, useEffect } from "react";
+import { useEffect } from "react";
 import * as THREE from "three";
-const TechIcon = ({ model }) => {
+const TechIcon = ({ model, frameloop }) => {
   const scene = useGLTF(model.modelPath);
 
   useEffect(() => {
@@ -13,15 +13,15 @@ const TechIcon = ({ model }) => {
         }
       });
     }
-  }, [scene]);
+  }, [scene, model.name]);
   return (
-    <Canvas>
+    <Canvas dpr={[1, 1.5]} frameloop={frameloop}>
       <ambientLight intensity={0.3} />
       <directionalLight position={[5, 5, 5]} intensity={1} />
 
-      {/* we will use preset or predefine environment = city */}
+      {/* 512px copy of drei's "city" preset, self-hosted: the CDN one is 1.5MB */}
       {/* basically : lighting , reflections wagera rehta ha  */}
-      <Environment preset="city" />
+      <Environment files="/models/city-512.hdr" />
 
       {/* orbital controls so u can move it */}
       <OrbitControls enableZoom={false} />

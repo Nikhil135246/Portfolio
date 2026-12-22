@@ -1,11 +1,12 @@
-import React from "react";
+import { lazy } from "react";
 import { words } from "../constants";
 import Button from "../components/Button";
-import HeroExperience from "../components/HeroModels/HeroExperience";
+import Lazy3D from "../components/Lazy3D";
 
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import AnimatedCounter from "../components/AnimatedCounter";
+
+const HeroExperience = lazy(() => import("../components/HeroModels/HeroExperience"));
 
 const Hero = () => {
   // Text Animation
@@ -83,7 +84,9 @@ const Hero = () => {
         <figure>
           <div className="hero-3d-layout">
             <div className="w-full h-full pointer-events-auto">
-              <HeroExperience />
+              <Lazy3D>
+                {(frameloop) => <HeroExperience frameloop={frameloop} />}
+              </Lazy3D>
             </div>
           </div>
         </figure>

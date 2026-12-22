@@ -1,72 +1,36 @@
-import { useEffect, useState, useRef } from "react";
-import { useProgress } from "@react-three/drei";
+import { useEffect, useState } from "react";
 
-const Loader = ({ onLoadComplete, minimumLoadTime = 3000, maxLoadTime = 10000 }) => {
+const Loader = ({ isReady, onLoadComplete, minimumLoadTime = 1000, maxLoadTime = 5000 }) => {
   const [displayProgress, setDisplayProgress] = useState(0);
   const [isMinTimeComplete, setIsMinTimeComplete] = useState(false);
-  const [isMaxTimeReached, setIsMaxTimeReached] = useState(false);
-  const startTimeRef = useRef(Date.now());
-  
-  // Track actual 3D model loading progress
-  const { progress: modelProgress, active: isLoading } = useProgress();
 
-  // Handle minimum loading time
+  // Minimum loading time, plus a safety fallback if the model never arrives
   useEffect(() => {
-    const minTimer = setTimeout(() => {
-      setIsMinTimeComplete(true);
-    }, minimumLoadTime);
-
-    // Safety fallback - max wait time
-    const maxTimer = setTimeout(() => {
-      setIsMaxTimeReached(true);
-    }, maxLoadTime);
+    const minTimer = setTimeout(() => setIsMinTimeComplete(true), minimumLoadTime);
+    const maxTimer = setTimeout(onLoadComplete, maxLoadTime);
 
     return () => {
       clearTimeout(minTimer);
       clearTimeout(maxTimer);
     };
-  }, [minimumLoadTime, maxLoadTime]);
+  }, [minimumLoadTime, maxLoadTime, onLoadComplete]);
 
-  // Animate progress bar smoothly
+  // Ease towards 90%, then to 100% once the hero model is ready
   useEffect(() => {
+    const target = isReady ? 100 : 90;
     const interval = setInterval(() => {
-      const elapsed = Date.now() - startTimeRef.current;
-      const timeProgress = Math.min((elapsed / minimumLoadTime) * 100, 100);
-      
-      // Combine time-based and model-based progress
-      // Weight: 40% time, 60% actual model loading
-      const combinedProgress = Math.min(
-        (timeProgress * 0.4) + (modelProgress * 0.6),
-        100
-      );
-      
-      setDisplayProgress(prev => {
-        const diff = combinedProgress - prev;
-        if (Math.abs(diff) < 0.5) return combinedProgress;
-        return prev + diff * 0.1;
-      });
+      setDisplayProgress((prev) => prev + (target - prev) * 0.15);
     }, 50);
 
     return () => clearInterval(interval);
-  }, [modelProgress, minimumLoadTime]);
+  }, [isReady]);
 
-  // Complete loading when both conditions are met
   useEffect(() => {
-    // Models are loaded when progress is 100 and no longer actively loading
-    const modelsLoaded = modelProgress >= 100 && !isLoading;
-    
-    let completionTimeout;
-    if ((isMinTimeComplete && modelsLoaded) || isMaxTimeReached) {
-      // Small delay for smooth transition
-      completionTimeout = setTimeout(() => {
-        onLoadComplete?.();
-      }, 300);
-    }
-    
-    return () => {
-      if (completionTimeout) clearTimeout(completionTimeout);
-    };
-  }, [isMinTimeComplete, isMaxTimeReached, modelProgress, isLoading, onLoadComplete]);
+    if (!isMinTimeComplete || !isReady) return;
+    // Small delay for smooth transition
+    const timeout = setTimeout(onLoadComplete, 300);
+    return () => clearTimeout(timeout);
+  }, [isMinTimeComplete, isReady, onLoadComplete]);
 
   return (
     <div className="loader-container">

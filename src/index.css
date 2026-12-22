@@ -12,6 +12,7 @@ body {
   background-color: black;
   color: white;
   scroll-behavior: smooth;
+  scroll-padding-top: 90px; /* fixed navbar */
   font-family: "Mona Sans", sans-serif;
 }
 
@@ -233,7 +234,7 @@ section {
     }
 
     .arrow-wrapper {
-      @apply group-hover:bg-white-50 size-10 rounded-full absolute right-10 top-1/2 
+      @apply group-hover:bg-white-50 size-10 rounded-full absolute md:right-10 right-3 top-1/2 
         -translate-y-1/2 flex justify-center items-center overflow-hidden;
 
       img {
@@ -450,6 +451,11 @@ section {
   );
 }
 
+/* Keep the page scrollable when a swipe starts on a 3D canvas (OrbitControls sets "none") */
+.lazy-3d * {
+  touch-action: pan-y !important;
+}
+
 /* marquee */
 .marquee {
   width: 100dvw;
@@ -470,10 +476,10 @@ section {
 }
 @keyframes marquee {
   0% {
-    left: 0;
+    transform: translateX(0);
   }
   100% {
-    left: -100%;
+    transform: translateX(-50%);
   }
 }
 /* marquee end */
