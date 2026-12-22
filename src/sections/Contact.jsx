@@ -57,14 +57,14 @@ const Contact = () => {
         </div>
       )}
 
-      <div className="w-full h-full md:px-10 px-5 z-10">
+      <div className="w-full h-full md:px-10 z-10">
         <TitleHeader
           title="Get in Touch – Let’s Connect"
           sub="💬 Have questions or ideas? Let’s talk! 🚀"
         />
-        <div className="grid-12-cols mt-16  ">
+        <div className="grid-12-cols md:mt-16 mt-10">
           <div className="xl:col-span-5">
-            <div className="flex-center card-border rounded-xl p-10">
+            <div className="flex-center card-border rounded-xl md:p-10 p-5">
               <form
                 ref={formRef}
                 onSubmit={handleSubmit}
@@ -126,8 +126,8 @@ const Contact = () => {
               </form>
             </div>
           </div>
-          <div className="xl:col-span-7 min-h-96">
-            <div className="w-full h-96 xl:h-full relative hover:cursor-grab rounded-3xl overflow-hidden">
+          <div className="xl:col-span-7 md:min-h-96">
+            <div className="w-full md:h-96 h-80 xl:h-full relative hover:cursor-grab rounded-3xl overflow-hidden">
               <Lazy3D>
                 {(frameloop) => <ContactExperience frameloop={frameloop} />}
               </Lazy3D>

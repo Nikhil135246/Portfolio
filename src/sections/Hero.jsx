@@ -69,7 +69,8 @@ const Hero = () => {
               <h1>that Deliver Results</h1>
             </div>
             <p className="text-white-50 md:text-xl relative z-10 pointer-events-none">
-              Hi, I'm Nikhil. I love pushing myself as a developer, building<br />
+              Hi, I'm Nikhil. I love pushing myself as a developer, building{" "}
+              <br className="max-md:hidden" />
               experiences across Web and Android.
             </p>
             <Button

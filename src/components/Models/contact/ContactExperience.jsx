@@ -1,6 +1,6 @@
 import { OrbitControls, useGLTF } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
-import { useRef } from "react";
+import { Suspense, useRef } from "react";
 import { useMediaQuery } from "react-responsive";
 
 
@@ -65,7 +65,9 @@ const ContactExperience = ({ frameloop }) => {
       <group scale={0.03} position={[0, 0, 0]} castShadow>
       {/* <group scale={0.03} position={[0, -1.49, -2]} castShadow>
          <Computer /> */}
-        <Earth />
+        <Suspense fallback={null}>
+          <Earth />
+        </Suspense>
         
         
       </group>

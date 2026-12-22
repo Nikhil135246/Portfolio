@@ -9,7 +9,7 @@ import gsap from "gsap";
 const TechIcon = lazy(() => import("../components/Models/TechLogos/TechIcon"));
 
 const StaticIcon = ({ icon }) => (
-  <img src={icon.imgPath} alt={icon.name} loading="lazy" className="size-32 object-contain" />
+  <img src={icon.imgPath} alt={icon.name} loading="lazy" className="md:size-32 size-20 object-contain" />
 );
 
 const TechStack = () => {
@@ -35,7 +35,7 @@ const TechStack = () => {
 
   return (
     <div id="skills" className="section-padding flex-center">
-      <div className="w-full h-full md:px-10 px-5">
+      <div className="w-full h-full md:px-10">
         <TitleHeader
           title="My Preferred Tech Stack"
           sub={"🤝The Skills I Bring to the Table"}
@@ -45,7 +45,7 @@ const TechStack = () => {
           {techStackIcons.map((icon) => (
             <div
               key={icon.name}
-              className="card-border tech-card overflow-hidden group xl:rounded-full rounded-lg"
+              className="card-border tech-card max-md:last:col-span-2 overflow-hidden group xl:rounded-full rounded-lg"
             >
               <div className="tech-card-animated-bg " />
               <div className="tech-card-content">

@@ -1,7 +1,7 @@
 import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import { useMediaQuery } from "react-responsive";
-import { useRef, useEffect } from "react";
+import { Suspense, useRef, useEffect } from "react";
 import { Room } from "./Room";
 import HeroLights from "./HeroLights";
 import Particles from "./Particles";
@@ -104,7 +104,10 @@ const HeroExperience = ({ frameloop }) => {
           rotation={[0, -Math.PI / 3.8, 0]}
         >
           <HeroLights />
-          <Room bloom={!isMobile} />
+          {/* suspend here, not in Canvas: StrictMode would otherwise kill its WebGL context in dev */}
+          <Suspense fallback={null}>
+            <Room bloom={!isMobile} />
+          </Suspense>
         </group>
       </Canvas>
     </div>
