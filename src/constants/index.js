@@ -240,7 +240,7 @@ const socialImgs = [
   {
     name: "gh",
     url: "https://github.com/Nikhil135246",
-    imgPath: "/images/gb.png",
+    imgPath: "/images/github.svg",
   },
   {
     name: "linkedin",

@@ -18,7 +18,7 @@ const compMaterial = new MeshStandardMaterial({ color: "#fff" });
 const pillowMaterial = new MeshPhongMaterial({ color: "#8338ec" });
 const chairMaterial = new MeshPhongMaterial({ color: "#000" });
 
-export function Room({ bloom, ...props }) {
+export function Room({ isMobile, ...props }) {
   const { nodes, materials } = useGLTF("/models/optimized-room-transformed.glb");
   const screensRef = useRef();
   const [isLightOn, setIsLightOn] = useState(false);
@@ -80,7 +80,7 @@ useEffect(() => {
         penumbra={0.1} /* light softness edge  */
         color="white"
       />
-      {bloom && <EffectComposer>
+      {!isMobile && <EffectComposer>
         <SelectiveBloom
           selection={screensRef}
           intensity={1} // Strength of the bloom
@@ -123,9 +123,7 @@ useEffect(() => {
         material={materials.blinn1}
         
       />
-      <mesh
-        geometry={nodes.lamp_white_blinn1_0.geometry}
-        material={materials.blinn1}
+      <group
         onClick={(event) => {
           event.stopPropagation();
           setIsLightOn(!isLightOn);
@@ -137,7 +135,19 @@ useEffect(() => {
         onPointerOut={() => {
           document.body.style.cursor = "auto";
         }}
-      />
+      >
+        <mesh
+          geometry={nodes.lamp_white_blinn1_0.geometry}
+          material={materials.blinn1}
+        />
+        {/* invisible box around the whole lamp: easier to tap with a finger */}
+        {isMobile && (
+          <mesh position={[-1.8, 2.4, -1.95]}>
+            <boxGeometry args={[1.6, 2.4, 2.2]} />
+            <meshBasicMaterial visible={false} />
+          </mesh>
+        )}
+      </group>
       <mesh
         geometry={nodes.miuse_blinn1_0.geometry}
         material={materials.blinn1}

@@ -106,7 +106,7 @@ const HeroExperience = ({ frameloop }) => {
           <HeroLights />
           {/* suspend here, not in Canvas: StrictMode would otherwise kill its WebGL context in dev */}
           <Suspense fallback={null}>
-            <Room bloom={!isMobile} />
+            <Room isMobile={isMobile} />
           </Suspense>
         </group>
       </Canvas>

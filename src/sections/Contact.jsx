@@ -126,13 +126,13 @@ const Contact = () => {
               </form>
             </div>
           </div>
-          <div className="xl:col-span-7 md:min-h-96">
-            <div className="w-full md:h-96 h-80 xl:h-full relative hover:cursor-grab rounded-3xl overflow-hidden">
+          {!isMobile && <div className="xl:col-span-7 min-h-96">
+            <div className="w-full h-96 xl:h-full relative hover:cursor-grab rounded-3xl overflow-hidden">
               <Lazy3D>
                 {(frameloop) => <ContactExperience frameloop={frameloop} />}
               </Lazy3D>
             </div>
-          </div>
+          </div>}
         </div>
       </div>
     </section>

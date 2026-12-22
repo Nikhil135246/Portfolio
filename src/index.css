@@ -11,6 +11,7 @@ body {
   overflow-x: hidden;
   background-color: black;
   color: white;
+  color-scheme: dark;
   scroll-behavior: smooth;
   scroll-padding-top: 90px; /* fixed navbar */
   font-family: "Mona Sans", sans-serif;
