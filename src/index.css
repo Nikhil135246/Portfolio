@@ -13,7 +13,11 @@ body {
   color: white;
   color-scheme: dark;
   scroll-behavior: smooth;
-  scroll-padding-top: 90px; /* fixed navbar */
+  scroll-padding-top: 130px; /* fixed navbar, two rows on phones */
+
+  @media (min-width: 48rem) {
+    scroll-padding-top: 90px;
+  }
   font-family: "Mona Sans", sans-serif;
 }
 
@@ -86,7 +90,7 @@ section {
   }
 
   .hero-layout {
-    @apply relative z-10 xl:mt-20 mt-32 md:h-dvh h-[80vh] flex xl:items-center items-start justify-center;
+    @apply relative z-10 xl:mt-20 mt-32 max-md:mt-36 md:h-dvh h-[80vh] flex xl:items-center items-start justify-center;
   }
 
   .hero-text {
@@ -108,7 +112,7 @@ section {
   }
 
   .navbar {
-    @apply fixed w-full left-1/2 py-5 px-5 md:px-20 -translate-x-1/2 z-[100] transition-all duration-300 ease-in-out;
+    @apply fixed w-full left-1/2 py-5 max-md:pb-2 px-5 md:px-20 -translate-x-1/2 z-[100] transition-all duration-300 ease-in-out;
 
     &.scrolled {
       @apply top-0 bg-black;
@@ -119,7 +123,7 @@ section {
     }
 
     .inner {
-      @apply mx-auto flex items-center justify-between;
+      @apply mx-auto flex flex-wrap items-center justify-between;
     }
 
     .logo {
@@ -127,10 +131,15 @@ section {
     }
 
     nav.desktop {
-      @apply hidden lg:flex items-center;
+      /* phones: own row under the logo */
+      @apply flex items-center max-md:order-last max-md:w-full max-md:mt-2;
 
       ul {
-        @apply flex space-x-8;
+        @apply flex max-md:w-full max-md:justify-around md:space-x-8;
+
+        a {
+          @apply max-md:block max-md:px-3 max-md:py-2;
+        }
 
         li {
           @apply text-white-50 relative;
